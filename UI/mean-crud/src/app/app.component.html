@@ -1,0 +1,167 @@
+<div class="main-wrapper">
+
+  <!-- ===== TOAST OUTLET ===== -->
+  <div class="toast-stack">
+    <div
+      *ngFor="let toast of toasts"
+      class="toast-item toast-{{ toast.type }}"
+      [class.toast-visible]="toast.visible"
+    >
+      <span class="toast-icon">
+        {{ toast.type === 'success' ? '✓' : toast.type === 'warning' ? '⚠' : '✕' }}
+      </span>
+      <span class="toast-message">{{ toast.message }}</span>
+      <button class="toast-close" (click)="dismissToast(toast.id)">✕</button>
+    </div>
+  </div>
+
+  <div class="container py-4 py-md-5">
+
+    <!-- ===== HEADER ===== -->
+    <div class="library-header mb-2">
+      <div class="header-eyebrow">Curated Collection</div>
+      <h1 class="library-title">
+        <span class="accent">Achilles David's</span> Book Library
+      </h1>
+      <p class="library-subtitle">Book Collection Manager</p>
+      <div class="header-rule">
+        <div class="header-rule-diamond"></div>
+      </div>
+    </div>
+
+    <!-- ===== STATS BAR ===== -->
+    <div class="stats-bar mb-4">
+      <div class="stat-item">
+        <span class="stat-value">{{ books.length }}</span>
+        <span class="stat-label">Total Books</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">{{ getUniqueAuthors() }}</span>
+        <span class="stat-label">Authors</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">₱{{ getTotalValue() }}</span>
+        <span class="stat-label">Total Value</span>
+      </div>
+    </div>
+
+    <!-- ===== FORM PANEL ===== -->
+    <div class="form-panel mb-4">
+      <div class="form-panel-header">
+        <div class="header-icon">{{ isEditing ? '✏️' : '✦' }}</div>
+        <h5>{{ isEditing ? 'Edit Book Record' : 'Add New Book Record' }}</h5>
+      </div>
+      <div class="form-panel-body">
+        <form (submit)="saveBook()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label-custom">Book Title</label>
+              <input type="text" class="custom-input" name="title"
+                [(ngModel)]="bookData.title" placeholder="Enter title" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Author</label>
+              <input type="text" class="custom-input" name="author"
+                [(ngModel)]="bookData.author" placeholder="Enter author name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Description</label>
+              <input type="text" class="custom-input" name="description"
+                [(ngModel)]="bookData.description" placeholder="A brief summary...">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Price (₱)</label>
+              <input type="number" class="custom-input" name="price"
+                [(ngModel)]="bookData.price" placeholder="0.00">
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn-primary-custom">
+              {{ isEditing ? 'Update Record' : 'Save Record' }}
+            </button>
+            <button type="button" class="btn-ghost-custom" (click)="resetForm()" *ngIf="isEditing">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== TABLE SECTION ===== -->
+    <div class="table-section-header">
+      <h2 class="section-title">Collection</h2>
+      <span class="collection-badge">{{ books.length }} records</span>
+    </div>
+
+    <div class="books-table-wrapper">
+      <div class="table-scroll-wrapper">
+        <table class="books-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let book of books; let i = index">
+
+              <!-- MAIN ROW -->
+              <tr [class]="'book-row book-row--' + book.animState">
+                <td class="row-num">{{ i + 1 }}</td>
+                <td class="book-title-cell">{{ book.title }}</td>
+                <td class="book-author-cell">{{ book.author }}</td>
+                <td class="book-desc-cell">{{ book.description || '—' }}</td>
+                <td class="book-price-cell">
+                  <span class="price-badge">₱{{ book.price }}</span>
+                </td>
+                <td class="action-cell">
+                  <button class="btn-edit" (click)="editBook(book)">Edit</button>
+                  <button
+                    class="btn-delete"
+                    [class.btn-delete--active]="confirmDeleteId === book._id"
+                    (click)="requestDelete(book._id)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+
+              <!-- INLINE CONFIRM ROW -->
+              <tr
+                *ngIf="confirmDeleteId === book._id"
+                class="confirm-row confirm-row--visible">
+                <td colspan="6">
+                  <div class="confirm-bar">
+                    <span class="confirm-icon">⚠</span>
+                    <span class="confirm-text">
+                      Remove <strong>{{ book.title }}</strong> from your collection?
+                    </span>
+                    <div class="confirm-actions">
+                      <button class="btn-confirm-yes" (click)="confirmDelete(book._id)">
+                        Yes, remove it
+                      </button>
+                      <button class="btn-confirm-no" (click)="cancelDelete()">
+                        Keep it
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="books.length === 0" class="empty-state">
+        <span class="empty-icon">📚</span>
+        <h4>Your library is empty</h4>
+        <p>Add your first book record using the form above.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

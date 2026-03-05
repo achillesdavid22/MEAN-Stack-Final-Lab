@@ -1,0 +1,64 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* ===========================
+   CSS CUSTOM PROPERTIES
+=========================== */
+:root {
+  /* Canvas */
+  --canvas:        #f5f0e8;
+  --canvas-warm:   #ede8dd;
+  --canvas-deep:   #e4ddd0;
+
+  /* Greens */
+  --forest:        #1a3a2a;
+  --forest-mid:    #2d5a40;
+  --forest-light:  #3d7a56;
+  --forest-mist:   rgba(26,58,42,0.06);
+  --forest-tint:   rgba(26,58,42,0.12);
+
+  /* Accents */
+  --gold:          #b08d3c;
+  --gold-light:    #d4aa5a;
+  --gold-pale:     rgba(176,141,60,0.12);
+  --gold-border:   rgba(176,141,60,0.3);
+  --crimson:       #8b2635;
+  --crimson-pale:  rgba(139,38,53,0.08);
+  --crimson-border:rgba(139,38,53,0.25);
+  --sapphire:      #1e4d7b;
+  --sapphire-pale: rgba(30,77,123,0.08);
+  --sapphire-border:rgba(30,77,123,0.25);
+
+  /* Text */
+  --ink:           #1a1612;
+  --ink-mid:       #3d3629;
+  --ink-soft:      #6b6055;
+  --ink-faint:     #a09585;
+
+  /* Borders & Shadows */
+  --rule:          rgba(26,58,42,0.1);
+  --rule-strong:   rgba(26,58,42,0.2);
+  --shadow-sm:     0 2px 12px rgba(26,42,20,0.08);
+  --shadow-md:     0 8px 32px rgba(26,42,20,0.10);
+  --shadow-lg:     0 20px 60px rgba(26,42,20,0.12);
+
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+}
+
+/* ===========================
+   GLOBAL RESET
+=========================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas) !important;
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
